@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="GPT-6.3 Astra 쇼츠에 등장한 11가지 사례 해부" />
+  <meta property="og:description" content="유튜브 쇼츠 36초 안에 담긴 결과물 11개를 프레임 단위로 확인하고, 원작자 X 게시물과 직접 실행 링크까지 정리한 시각 보고서" />
+  <meta property="og:image" content="https://philaxis.github.io/gpt63-astra-shorts/img/01_aftershock.jpg" />
+  <meta property="og:url" content="https://philaxis.github.io/gpt63-astra-shorts/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GPT-6.3 Astra 쇼츠 사례 해부 보고서</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-muted: #F3F1EC;
+      --ink: #171614;
+      --ink-secondary: #524E49;
+      --ink-tertiary: #757069;
+      --border: #E4E0D8;
+      --border-strong: #CCC6BC;
+      --accent: #1D4ED8;
+      --accent-hover: #1E40AF;
+      --accent-soft: #EEF2FF;
+      --bar-muted: #D6D1C7;
+      --radius: 8px;
+      --max-w: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    ::selection {
+      background: #DBEAFE;
+      color: #1E3A8A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 80px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / First Screen */
+    .report-header {
+      padding: 40px 0 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .report-header h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.24;
+      word-break: keep-all;
+      text-wrap: balance;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .status-line {
+      font-size: 1.05rem;
+      color: var(--ink);
+      max-width: 68ch;
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .action-guide {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+      word-break: keep-all;
+      margin-bottom: 20px;
+    }
+
+    .source-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      align-items: center;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+
+    .source-bar strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .source-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-left: auto;
+    }
+
+    .link-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .link-inline:hover {
+      text-decoration: underline;
+    }
+
+    .icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Section Headings */
+    section {
+      padding-top: 48px;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      word-break: keep-all;
+      text-wrap: balance;
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+      max-width: 64ch;
+      word-break: keep-all;
+    }
+
+    /* Timeline Strip */
+    .timeline-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .timeline-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      margin-bottom: 10px;
+    }
+
+    .legend-items {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .legend-swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      vertical-align: -1px;
+      margin-right: 5px;
+    }
+
+    .swatch-main { background: var(--accent); }
+    .swatch-montage { background: var(--bar-muted); }
+
+    .timeline-track {
+      display: flex;
+      width: 100%;
+      height: 28px;
+      border-radius: 4px;
+      overflow: hidden;
+      gap: 2px;
+      background: var(--bg);
+    }
+
+    .tl-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: #FFFFFF;
+      background: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 4px;
+      transition: opacity 0.15s ease;
+    }
+
+    .tl-seg.montage {
+      background: var(--bar-muted);
+      color: var(--ink);
+    }
+
+    .tl-seg:hover {
+      opacity: 0.85;
+      color: #FFFFFF;
+    }
+
+    .tl-seg.montage:hover {
+      color: var(--ink);
+    }
+
+    .timeline-ticks {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--ink-tertiary);
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* 11-item Overview Thumbnail Grid: PC 4 cols, Phone 2 cols */
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .thumb-item {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .thumb-item:hover {
+      border-color: var(--accent);
+    }
+
+    .thumb-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #141413;
+      overflow: hidden;
+    }
+
+    .thumb-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-time {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      background: rgba(23, 22, 20, 0.84);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .thumb-body {
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .thumb-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .thumb-meta {
+      font-size: 0.78rem;
+      color: var(--ink-tertiary);
+    }
+
+    .thumb-meta.is-main {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Section 2: 5 Core Examples (Editorial 2-column rows, no uniform card grid) */
+    .core-list {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .core-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .core-entry:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .media-frame {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #141413;
+    }
+
+    .media-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: none;
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .media-btn img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .media-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .mono-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .entry-content h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.32;
+      word-break: keep-all;
+      text-wrap: balance;
+      margin-bottom: 6px;
+    }
+
+    .entry-byline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-quote {
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: var(--surface-muted);
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .entry-desc {
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 16px;
+      word-break: keep-all;
+      max-width: 48ch;
+    }
+
+    .fact-list {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 6px 12px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .fact-list dt {
+      color: var(--ink-tertiary);
+      font-weight: 500;
+    }
+
+    .fact-list dd {
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .entry-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    /* Section 3: 6 Montage Examples (2-col PC, 1-col mobile, lighter rhythm) */
+    .montage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 28px;
+    }
+
+    .montage-item {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .montage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .montage-head h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .montage-text {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+    }
+
+    .montage-meta {
+      font-size: 0.86rem;
+      color: var(--ink-tertiary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+    }
+
+    /* Section 4: Tech & Benchmark Comparison */
+    .tech-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .tech-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .tech-block h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .tech-block p {
+      font-size: 0.95rem;
+      color: var(--ink-secondary);
+      word-break: keep-all;
+      margin-bottom: 10px;
+    }
+
+    .tech-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .chart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .chart-box h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-label strong {
+      font-weight: 600;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 14px;
+      background: var(--surface-muted);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    .bar-fill.accent { background: var(--accent); }
+    .bar-fill.muted { background: #9B958B; }
+
+    .bar-note {
+      font-size: 0.82rem;
+      color: var(--ink-tertiary);
+      margin-top: 12px;
+      word-break: keep-all;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      word-break: keep-all;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface-muted);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .num-col {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--ink-tertiary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 15, 14, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 960px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #F5F4F0;
+      font-size: 0.92rem;
+      gap: 12px;
+    }
+
+    .lightbox-close {
+      background: #FFFFFF;
+      color: #171614;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Mobile (390px target) */
+    @media (max-width: 820px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      html {
+        font-size: 16px;
+      }
+
+      .report-header {
+        padding: 24px 0 20px;
+      }
+
+      .source-links {
+        margin-left: 0;
+      }
+
+      .thumb-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .core-entry {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .montage-grid,
+      .tech-split,
+      .data-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tl-seg span {
+        display: none;
+      }
+
+      .fact-list {
+        grid-template-columns: 78px minmax(0, 1fr);
+      }
+
+      .extra-table thead {
+        display: none;
+      }
+
+      .extra-table,
+      .extra-table tbody,
+      .extra-table tr,
+      .extra-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .extra-table tr {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .extra-table td {
+        padding: 3px 0;
+        border-bottom: none;
+      }
+
+      .extra-table td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 600;
+        color: var(--ink-tertiary);
+        font-size: 0.84rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="report-header">
+      <h1>GPT-6.3 Astra 쇼츠에 등장한 11가지 사례 해부</h1>
+      <p class="status-line">
+        유튜브 쇼츠 36초 안에 담긴 결과물 11개를 프레임 단위로 확인하고, 각 원작자의 X 게시물과 6분 21초 본편 영상까지 대조해 정리했습니다.
+      </p>
+      <p class="action-guide">
+        아래 썸네일을 누르면 해당 사례 해설로 이동합니다. 각 사례의 화면 캡처를 누르면 1080×608 원본 크기로 확대되며, 직접 실행할 수 있는 웹 게임·시뮬레이션 링크도 함께 붙였습니다.
+      </p>
+      <div class="source-bar">
+        <div>
+          <strong>원본 쇼츠</strong> AI-CLASS · 36초 · 2026년 12월 12일 공개
+        </div>
+        <div class="source-links">
+          <a class="link-inline" href="https://youtube.com/shorts/lYlO1_8gfsc" target="_blank" rel="noopener">
+            쇼츠 원본 보기
+            <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M10 7h7v7"/></svg>
+          </a>
+          <a class="link-inline" href="https://www.youtube.com/watch?v=VuQcCQdP-eU" target="_blank" rel="noopener">
+            본편(20개 사례, 6분 21초)
+            <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M10 7h7v7"/></svg>
+          </a>
+          <a class="link-inline" href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">
+            OpenAI 공식 발표
+            <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M10 7h7v7"/></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: 36초 구조 & 11개 한눈에 보기 -->
+    <section id="overview">
+      <div class="section-head">
+        <h2>36초 쇼츠 구성과 전체 장면 지도</h2>
+        <p>
+          나레이션으로 직접 설명하는 사례는 5개이며, 앞뒤 몽타주에 설명 없이 빠르게 지나가는 사례가 6개 더 들어 있습니다.
+        </p>
+      </div>
+
+      <div class="timeline-box">
+        <div class="timeline-legend">
+          <span><strong>구간별 배치</strong> (구간을 누르면 아래 해설로 이동)</span>
+          <div class="legend-items">
+            <span><i class="legend-swatch swatch-main"></i>나레이션 핵심 5건</span>
+            <span><i class="legend-swatch swatch-montage"></i>인트로·아웃트로 6건</span>
+          </div>
+        </div>
+        <div class="timeline-track" role="navigation" aria-label="쇼츠 타임라인">
+          <a class="tl-seg montage" href="#m-ion" style="flex: 6" title="00:00~00:06 인트로 몽타주 (Aftershock, Ion Strider, Unreal, Mossmere)"><span>인트로</span></a>
+          <a class="tl-seg" href="#c-aftershock" style="flex: 3.5" title="00:06~00:09 Aftershock 3D 파괴 게임"><span>파괴</span></a>
+          <a class="tl-seg" href="#c-train" style="flex: 4" title="00:09~00:13 모형 기차 시뮬레이터"><span>기차</span></a>
+          <a class="tl-seg" href="#c-crystal" style="flex: 4" title="00:13~00:17 런던 수정궁 3D 복원"><span>수정궁</span></a>
+          <a class="tl-seg" href="#c-quartet" style="flex: 4.5" title="00:17~00:22 사중주 악보 추출"><span>악보</span></a>
+          <a class="tl-seg" href="#c-unreal" style="flex: 5.5" title="00:22~00:27 언리얼 판타지 게임"><span>언리얼</span></a>
+          <a class="tl-seg montage" href="#m-spring" style="flex: 8.5" title="00:27~00:36 아웃트로 몽타주 (Spring St, 보스전, Sutro Baths, OpenAI 공식)"><span>아웃트로</span></a>
+        </div>
+        <div class="timeline-ticks">
+          <span>00:00</span>
+          <span>00:09</span>
+          <span>00:18</span>
+          <span>00:27</span>
+          <span>00:36</span>
+        </div>
+      </div>
+
+      <div class="thumb-grid">
+        <a class="thumb-item" href="#c-aftershock">
+          <div class="thumb-media">
+            <img src="img/01_aftershock.jpg" alt="Aftershock 3D 파괴 게임" loading="eager" />
+            <span class="thumb-time">00:07</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">Aftershock 3D 파괴 게임</span>
+            <span class="thumb-meta is-main">핵심 설명 · @mattshumer_</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#c-train">
+          <div class="thumb-media">
+            <img src="img/02_model_train.jpg" alt="모형 기차 시뮬레이터" loading="eager" />
+            <span class="thumb-time">00:11</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">모형 기차 시뮬레이터</span>
+            <span class="thumb-meta is-main">핵심 설명 · @MatthewBerman</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#c-crystal">
+          <div class="thumb-media">
+            <img src="img/03_crystal_palace.jpg" alt="런던 수정궁 3D 복원" loading="eager" />
+            <span class="thumb-time">00:15</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">런던 수정궁 3D 복원</span>
+            <span class="thumb-meta is-main">핵심 설명 · @Dimillian</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#c-quartet">
+          <div class="thumb-media">
+            <img src="img/04_quartet_score.jpg" alt="현악 사중주 악보 추출" loading="eager" />
+            <span class="thumb-time">00:19</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">현악 사중주 악보 추출</span>
+            <span class="thumb-meta is-main">핵심 설명 · @0xfflock</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#c-unreal">
+          <div class="thumb-media">
+            <img src="img/05_unreal_fantasy.jpg" alt="언리얼 엔진 판타지 게임" loading="eager" />
+            <span class="thumb-time">00:25</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">언리얼 판타지 게임</span>
+            <span class="thumb-meta is-main">핵심 설명 · @Kuzoxbt</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#m-ion">
+          <div class="thumb-media">
+            <img src="img/06_ion_strider.jpg" alt="Ion Strider 고전 게임 재현" loading="lazy" />
+            <span class="thumb-time">00:03</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">Ion Strider 재현</span>
+            <span class="thumb-meta">인트로 · @DeryaTR_</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#m-mossmere">
+          <div class="thumb-media">
+            <img src="img/07_mossmere.jpg" alt="Mossmere 판타지 도시 시뮬레이션" loading="lazy" />
+            <span class="thumb-time">00:06</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">Mossmere 도시 시뮬레이션</span>
+            <span class="thumb-meta">인트로 · @emollick</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#m-spring">
+          <div class="thumb-media">
+            <img src="img/08_spring_street.jpg" alt="뉴욕 소호 Spring Street 3D" loading="lazy" />
+            <span class="thumb-time">00:29</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">뉴욕 Spring Street 3D</span>
+            <span class="thumb-meta">아웃트로 · @MatthewBerman</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#m-boss">
+          <div class="thumb-media">
+            <img src="img/09_boss_fight.jpg" alt="3D 보스전 게임 개선" loading="lazy" />
+            <span class="thumb-time">00:31</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">3D 보스전 게임 개선</span>
+            <span class="thumb-meta">아웃트로 · @MohammedAshraf</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#m-sutro">
+          <div class="thumb-media">
+            <img src="img/10_sutro_baths.jpg" alt="샌프란시스코 Sutro Baths 3D 복원" loading="lazy" />
+            <span class="thumb-time">00:33</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">Sutro Baths 3D 복원</span>
+            <span class="thumb-meta">아웃트로 · @sharifshameem</span>
+          </div>
+        </a>
+
+        <a class="thumb-item" href="#m-coral">
+          <div class="thumb-media">
+            <img src="img/11_openai_coral.jpg" alt="OpenAI 공식 영상 수중 산호초" loading="lazy" />
+            <span class="thumb-time">00:35</span>
+          </div>
+          <div class="thumb-body">
+            <span class="thumb-title">OpenAI 공식 소개 영상</span>
+            <span class="thumb-meta">아웃트로 · OpenAI</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Section 2: 핵심 사례 5가지 상세 분석 -->
+    <section id="core">
+      <div class="section-head">
+        <h2>나레이션으로 직접 다룬 핵심 사례 5가지</h2>
+        <p>
+          쇼츠 대본 순서대로 5개 사례의 정체, 실제 제작 조건, 원작자가 밝힌 세부 내용을 정리했습니다.
+        </p>
+      </div>
+
+      <div class="core-list">
+        <!-- 1. Aftershock -->
+        <article class="core-entry" id="c-aftershock">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/01_aftershock.jpg" data-caption="Aftershock — 프롬프트 1회로 생성한 브라우저 3D 파괴 물리 게임 (@mattshumer_)">
+              <img src="img/01_aftershock.jpg" alt="Aftershock 도심 건물이 폭파되며 잔해와 차량이 날아가는 1인칭 화면" />
+            </button>
+            <div class="media-caption">
+              <span>화면을 누르면 원본 크기로 확대됩니다</span>
+              <span class="mono-num">00:00~00:02 · 00:07~00:09</span>
+            </div>
+          </div>
+
+          <div class="entry-content">
+            <h3>Aftershock — 프롬프트 한 번으로 만든 3D 파괴 게임</h3>
+            <div class="entry-byline">
+              <span>제작자 <strong>@mattshumer_</strong> (Matt Shumer)</span>
+              <span>X 조회수 595만 · 좋아요 16,508</span>
+            </div>
+            <p class="entry-quote">
+              쇼츠 자막: "프롬프트 한 번으로 3D 파괴 게임이 나오고"
+            </p>
+            <p class="entry-desc">
+              브라우저에서 바로 실행되는 1인칭 3D 도시 파괴 샌드박스 게임입니다. 도심 빌딩과 차량을 폭파하면 파편과 먼지, 붕괴 물리가 실시간으로 계산됩니다. 직전 버전인 GPT-6.2를 혹평했던 제작자가 일주일 테스트 뒤 원샷(단일 프롬프트)으로 뽑아낸 대표 사례로 올렸습니다.
+            </p>
+            <dl class="fact-list">
+              <dt>제작 조건</dt>
+              <dd>프롬프트 1회 (원샷 생성)</dd>
+              <dt>구동 환경</dt>
+              <dd>웹 브라우저 (Spawn 플랫폼, 멀티플레이 지원)</dd>
+              <dt>공개 반응</dt>
+              <dd>공개 직후 동시 접속자가 몰려 멀티플레이 서버 구조를 재설계할 정도였습니다.</dd>
+            </dl>
+            <div class="entry-actions">
+              <a class="btn-primary" href="https://www.spawn.co/@mattshumer/aftershock" target="_blank" rel="noopener">
+                브라우저에서 직접 해보기
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M10 7h7v7"/></svg>
+              </a>
+              <a class="btn-secondary" href="https://x.com/mattshumer_/status/2131474253505573013" target="_blank" rel="noopener">
+                원본 X 게시물
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M10 7h7v7"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. 모형 기차 시뮬레이터 -->
+        <article class="core-entry" id="c-train">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/02_model_train.jpg" data-caption="모형 기차 시뮬레이터 — 3줄 프롬프트로 만든 다중 열차 디오라마 (@MatthewBerman)">
+              <img src="img/02_model_train.jpg" alt="빨간 스위스 SBB 열차와 검은 증기기관차가 나란히 달리는 3D 모형 기차 디오라마" />
+            </button>
+            <div class="media-caption">
+              <span>화면 좌측 하단에 "Run six trains at once" 안내가 보입니다</span>
+              <span class="mono-num">00:10~00:13</span>
+            </div>
+          </div>
+
+          <div class="entry-content">
+            <h3>모형 기차 시뮬레이터 — 단 세 줄로 만든 3D 디오라마</h3>
+            <div class="entry-byline">
+              <span>제작자 <strong>@MatthewBerman</strong> (Matthew Berman)</span>
+              <span>X 조회수 5.6만 · 좋아요 1,232</span>
+            </div>
+            <p class="entry-quote">
+              쇼츠 자막: "단 세 줄로 모형 기차 시뮬레이터가 만들어졌습니다"
+            </p>
+            <p class="entry-desc">
+              AI 유튜버 매튜 버먼이 사전 접근 테스트 중 3줄짜리 짧은 프롬프트로 시작한 3D 모형 기차 시뮬레이터입니다. 최대 6대의 기차가 동시에 선로를 달리며, 기차 외형과 연기뿐 아니라 뒤편의 차고와 집, 소품 같은 주변 환경 디테일까지 스스로 채워 넣은 점이 화제가 됐습니다.
+            </p>
+            <dl class="fact-list">
+              <dt>제작 조건</dt>
+              <dd>3줄 프롬프트로 시작</dd>
+              <dt>주요 구현</dt>
+              <dd>열차 6대 동시 운행, 증기 연출, 선로 분기, 배경 차고·건물 모델링</dd>
+              <dt>제작자 평</dt>
+              <dd>"AI의 3D 실력이 여기서 더 크게 늘 줄 몰랐는데 배경 차고까지 구현했다"</dd>
+            </dl>
+            <div class="entry-actions">
+              <a class="btn-secondary" href="https://x.com/MatthewBerman/status/2131479836329963803" target="_blank" rel="noopener">
+                원본 X 게시물
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M10 7h7v7"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. 런던 수정궁 3D 복원 -->
+        <article class="core-entry" id="c-crystal">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/03_crystal_palace.jpg" data-caption="런던 수정궁(Crystal Palace) — 1936년 화재로 소실된 건축물의 Blender 3D 복원 (@Dimillian)">
+              <img src="img/03_crystal_palace.jpg" alt="분수대 너머로 거대한 유리와 철골 아치로 이루어진 런던 수정궁 3D 복원 장면" />
+            </button>
+            <div class="media-caption">
+              <span>OpenAI 소속 엔지니어가 Blender로 구축한 4K 복원 장면</span>
+              <span class="mono-num">00:14~00:17</span>
+            </div>
+          </div>
+
+          <div class="entry-content">
+            <h3>런던 수정궁 — 화재로 사라진 19세기 건축물 3D 복원</h3>
+            <div class="entry-byline">
+              <span>제작자 <strong>@Dimillian</strong> (Thomas Ricouard, OpenAI)</span>
+              <span>X 조회수 83.7만 · 좋아요 6,962</span>
+            </div>
+            <p class="entry-quote">
+              쇼츠 자막: "화재로 사라진 런던의 수정궁은 3D 공간으로 되살아났고"
+            </p>
+            <p class="entry-desc">
+              1851년 런던 만국박람회를 위해 지어졌다가 1936년 대화재로 사라진 수정궁(Crystal Palace)을 Blender 안에서 3D 공간으로 되살린 사례입니다. 단순히 정적인 건물만 세운 것이 아니라, 실제 인물 영상과 소리를 참고해 내부의 지휘자와 관람객 움직임까지 애니메이션으로 붙였습니다.
+            </p>
+            <dl class="fact-list">
+              <dt>제작 방식</dt>
+              <dd>지속 모드(Persistent Mode)로 약 4시간 동안 3D 장면 자율 구축</dd>
+              <dt>사용 도구</dt>
+              <dd>Blender + 네이티브 비디오·오디오 이해 기반 애니메이션</dd>
+              <dt>렌더링</dt>
+              <dd>최종 4K 영상 렌더링에 10시간 이상 소요</dd>
+            </dl>
+            <div class="entry-actions">
+              <a class="btn-secondary" href="https://x.com/Dimillian/status/2131468152685121921" target="_blank" rel="noopener">
+                원본 X 게시물
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M10 7h7v7"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. 사중주 악보 추출 -->
+        <article class="core-entry" id="c-quartet">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/04_quartet_score.jpg" data-caption="현악 사중주 악보 추출 — 연주자 4명의 음을 동시에 분리해 실시간 오선보로 표시 (@0xfflock)">
+              <img src="img/04_quartet_score.jpg" alt="현악 사중주 연주자 4명 머리 위로 G4, C#5, E4, A2 등 각 악기의 오선 악보가 동시에 표시되는 화면" />
+            </button>
+            <div class="media-caption">
+              <span>바이올린 둘·비올라·첼로의 실시간 음표가 각 연주자 위에 동기화됨</span>
+              <span class="mono-num">00:18~00:22</span>
+            </div>
+          </div>
+
+          <div class="entry-content">
+            <h3>현악 사중주 연주 영상 — 악기별 다성부 악보 추출</h3>
+            <div class="entry-byline">
+              <span>제작자 <strong>@0xfflock</strong></span>
+              <span>X 조회수 11.7만 · 좋아요 1,348</span>
+            </div>
+            <p class="entry-quote">
+              쇼츠 자막: "사중주 연주 영상에서는 악기마다 악보를 뽑아냈습니다"
+            </p>
+            <p class="entry-desc">
+              이전 데모에 누군가 댓글로 "그렇다면 여러 악기가 동시에 울리는 다성부(polyphonic)도 해 보라"고 도전장을 내자, 현악 사중주 연주 영상을 그대로 넣어 테스트한 결과물입니다. 음성이 겹친 합주에서 바이올린·비올라·첼로 각각의 음높이와 박자를 분리해 연주자 머리 위에 실시간 악보로 올려냈습니다.
+            </p>
+            <dl class="fact-list">
+              <dt>핵심 기술</dt>
+              <dd>네이티브 오디오·비디오 직접 이해 (기존 파이썬 스크립트나 텍스트 변환으로는 어려운 다성부 분리)</dd>
+              <dt>소모 비용</dt>
+              <dd>구독 주간 사용량 한도의 1% 미만</dd>
+              <dt>의미</dt>
+              <dd>자막이나 정지 이미지가 아니라 파형과 연주 동작 자체를 읽는다는 실증 사례</dd>
+            </dl>
+            <div class="entry-actions">
+              <a class="btn-secondary" href="https://x.com/0xfflock/status/2131512380106662374" target="_blank" rel="noopener">
+                원본 X 게시물
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M10 7h7v7"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. 언리얼 엔진 판타지 게임 -->
+        <article class="core-entry" id="c-unreal">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/05_unreal_fantasy.jpg" data-caption="언리얼 엔진 3D 판타지 게임 — 한 문단 프롬프트 후 밤샘 에이전트 실행 결과 (@Kuzoxbt)">
+              <img src="img/05_unreal_fantasy.jpg" alt="언덕 위 판타지 마을과 종탑, 퀘스트 창, 상단 나침반, 하단 단축키 바, 미니맵이 갖춰진 3인칭 3D RPG 화면" />
+            </button>
+            <div class="media-caption">
+              <span>상단 나침반·우측 퀘스트 로그·하단 핫바·미니맵이 모두 연결되어 작동</span>
+              <span class="mono-num">00:04~00:05 · 00:23~00:27</span>
+            </div>
+          </div>
+
+          <div class="entry-content">
+            <h3>언리얼 엔진 판타지 RPG — 한 문단으로 밤새 완성한 마을</h3>
+            <div class="entry-byline">
+              <span>제작자 <strong>@Kuzoxbt</strong></span>
+              <span>X 조회수 65.4만 · 좋아요 2,827</span>
+            </div>
+            <p class="entry-quote">
+              쇼츠 자막: "한 문단의 프롬프트로 밤새 작업하자 언리얼 엔진 판타지 게임까지 완성됐습니다"
+            </p>
+            <p class="entry-desc">
+              프롬프트 한 문단만 입력하고 에이전트 모드로 밤새 돌려 둔 뒤 아침에 확인한 언리얼 엔진(Unreal Engine) 기반 3인칭 판타지 게임입니다. 코드만 짜는 수준을 넘어, 언덕 마을의 집 배치와 종탑, 조명, 바람에 흔들리는 풀부터 황금 나침반, 퀘스트 로그, 아이템 획득 팝업, 하단 단축키 UI까지 하나의 게임으로 엮어 냈습니다.
+            </p>
+            <dl class="fact-list">
+              <dt>제작 조건</dt>
+              <dd>한 문단 프롬프트 + 에이전트/지속 모드 밤샘 자율 실행</dd>
+              <dt>사용 엔진</dt>
+              <dd>Unreal Engine</dd>
+              <dt>구현 범위</dt>
+              <dd>레벨 디자인·조명·식생 애니메이션·퀘스트/루팅/핫바/미니맵 시스템</dd>
+            </dl>
+            <div class="entry-actions">
+              <a class="btn-secondary" href="https://x.com/Kuzoxbt/status/2131498159230669288" target="_blank" rel="noopener">
+                원본 X 게시물
+                <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M10 7h7v7"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 3: 스쳐 지나간 6가지 몽타주 사례 -->
+    <section id="montage">
+      <div class="section-head">
+        <h2>설명 없이 스쳐 지나간 6가지 장면의 정체</h2>
+        <p>
+          쇼츠의 도입부(00:03~00:06)와 마무리(00:28~00:36)에 1~2초씩 빠르게 편집된 클립들도 각각 별도의 실제 사례입니다.
+        </p>
+      </div>
+
+      <div class="montage-grid">
+        <article class="montage-item" id="m-ion">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/06_ion_strider.jpg" data-caption="Ion Strider — 아미가 고전 2D 플랫포머 재현 (@DeryaTR_)">
+              <img src="img/06_ion_strider.jpg" alt="픽셀 아트 정글 배경의 2D 횡스크롤 플랫포머 Ion Strider 화면" loading="lazy" />
+            </button>
+          </div>
+          <div class="montage-head">
+            <h3>Ion Strider — 고전 아미가 플랫포머 재현</h3>
+            <span class="mono-num">00:03</span>
+          </div>
+          <p class="montage-text">
+            수십 년 전 아미가(Amiga) 컴퓨터에서 즐기던 고전 게임 Ion Strider를 당시 픽셀 그래픽 감성과 조작감까지 살려 실제로 플레이할 수 있는 2D 플랫포머로 재현한 사례입니다.
+          </p>
+          <div class="montage-meta">
+            <span>@DeryaTR_</span>
+            <span>조회수 1.9만</span>
+            <a href="https://x.com/DeryaTR_/status/2131516075418567002" target="_blank" rel="noopener">원본 게시물</a>
+          </div>
+        </article>
+
+        <article class="montage-item" id="m-mossmere">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/07_mossmere.jpg" data-caption="Mossmere — 코드만으로 만든 절차적 판타지 도시 시뮬레이션 (@emollick)">
+              <img src="img/07_mossmere.jpg" alt="밤 불빛이 켜진 판타지 마을 Mossmere와 경제·연대기 UI 화면" loading="lazy" />
+            </button>
+          </div>
+          <div class="montage-head">
+            <h3>Mossmere — 살아 움직이는 판타지 도시 시뮬레이션</h3>
+            <span class="mono-num">00:06</span>
+          </div>
+          <p class="montage-text">
+            와튼스쿨 이선 몰릭 교수가 초기 테스트로 만든 절차적 판타지 도시입니다. 경제·주민 관계·퀘스트가 시간에 따라 변하며, 건물 내부와 하늘을 나는 고래까지 별도 이미지 생성 모델 없이 오직 코드로만 그려 냈습니다.
+          </p>
+          <div class="montage-meta">
+            <span>@emollick</span>
+            <span>조회수 8.9만</span>
+            <a href="https://mossmere.netlify.app/" target="_blank" rel="noopener"><strong>직접 실행하기</strong></a>
+            <a href="https://x.com/emollick/status/2131471744556802165" target="_blank" rel="noopener">원본 게시물</a>
+          </div>
+        </article>
+
+        <article class="montage-item" id="m-spring">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/08_spring_street.jpg" data-caption="뉴욕 소호 Spring Street 3D — 지하철 승강장까지 확대되는 인터랙티브 거리 (@MatthewBerman)">
+              <img src="img/08_spring_street.jpg" alt="뉴욕 소호 거리 위 노란 택시와 도로 아래 지하철 승강장 단면이 동시에 보이는 3D 장면" loading="lazy" />
+            </button>
+          </div>
+          <div class="montage-head">
+            <h3>뉴욕 소호 Spring Street 3D 공간</h3>
+            <span class="mono-num">00:28~00:30</span>
+          </div>
+          <p class="montage-text">
+            첫 시도에서는 정지 장면이었던 뉴욕 소호 거리를 인터랙티브 3D 공간으로 확장한 사례입니다. 도로 위 자동차가 교통 신호에 맞춰 멈추고 출발하며, 카메라를 아래로 내리면 지하철 승강장에 열차가 진입하는 모습까지 볼 수 있습니다.
+          </p>
+          <div class="montage-meta">
+            <span>@MatthewBerman</span>
+            <span>조회수 3,816</span>
+            <a href="https://x.com/MatthewBerman/status/2131479945788690849" target="_blank" rel="noopener">원본 게시물</a>
+          </div>
+        </article>
+
+        <article class="montage-item" id="m-boss">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/09_boss_fight.jpg" data-caption="3D 보스전 게임 개선 — 기존 Three.js 보스전의 전투·이펙트·카메라 전면 개편 (@MohammedAshraf)">
+              <img src="img/09_boss_fight.jpg" alt="원형 투기장에서 흰색 마네킹 캐릭터가 검광 이펙트를 내며 거대 보스와 싸우는 Three.js 3D 화면" loading="lazy" />
+            </button>
+          </div>
+          <div class="montage-head">
+            <h3>3D 보스전 게임 전면 개선 (Three.js)</h3>
+            <span class="mono-num">00:31~00:32</span>
+          </div>
+          <p class="montage-text">
+            원래 Claude Opus 5.5로 만들어 두었던 브라우저 3D 보스전 게임을 GPT-6.3 Astra에게 넘겨 "한 단계 끌어올려 달라"고 요청한 결과입니다. 캐릭터와 보스 모델은 그대로 둔 채 전투 판정, 검광 이펙트, 카메라 연출, 배경 음악을 통째로 갈아엎었습니다.
+          </p>
+          <div class="montage-meta">
+            <span>@MohammedAshraf</span>
+            <span>조회수 26.2만</span>
+            <a href="https://x.com/MohammedAshraf/status/2131510340601233874" target="_blank" rel="noopener">원본 게시물</a>
+          </div>
+        </article>
+
+        <article class="montage-item" id="m-sutro">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/10_sutro_baths.jpg" data-caption="Sutro Baths 3D 복원 — 1966년 화재로 소실된 샌프란시스코 실내 수영장 (@sharifshameem)">
+              <img src="img/10_sutro_baths.jpg" alt="햇빛이 드는 거대한 유리 지붕 아래 실내 수영장에서 사람이 수영하는 사실적인 3D 복원 화면" loading="lazy" />
+            </button>
+          </div>
+          <div class="montage-head">
+            <h3>샌프란시스코 Sutro Baths 3D 복원</h3>
+            <span class="mono-num">00:33~00:34</span>
+          </div>
+          <p class="montage-text">
+            1966년 화재로 소실돼 영상 기록이 거의 남지 않은 빅토리아 시대 대형 실내 수영장을 단 두 번의 프롬프트로 Blender에서 복원했습니다. 과거 건축 설계도와 수백 장의 옛 사진을 스스로 찾아 분석해 사실적인 수면·채광을 구현했습니다.
+          </p>
+          <div class="montage-meta">
+            <span>@sharifshameem</span>
+            <span>조회수 236.9만 · 좋아요 14,803</span>
+            <a href="https://x.com/sharifshameem/status/2131470229683548483" target="_blank" rel="noopener">원본 게시물</a>
+          </div>
+        </article>
+
+        <article class="montage-item" id="m-coral">
+          <div class="media-frame">
+            <button class="media-btn" data-full="img/11_openai_coral.jpg" data-caption="OpenAI 공식 소개 영상 — 모델 스스로 끝까지 제작한 수중 산호초 3D 장면">
+              <img src="img/11_openai_coral.jpg" alt="푸른 바닷속 산호초 사이로 주황색 흰동가리가 헤엄치는 3D 렌더링 화면" loading="lazy" />
+            </button>
+          </div>
+          <div class="montage-head">
+            <h3>OpenAI 공식 발표 영상 (수중 산호초)</h3>
+            <span class="mono-num">00:35~00:36</span>
+          </div>
+          <p class="montage-text">
+            OpenAI가 GPT-6.3 Astra 출시와 함께 공개한 공식 소개 영상(Introducing GPT-6.3 Astra)의 한 장면입니다. OpenAI는 "이전 모델이 끝내지 못하던 작업을 처음부터 끝까지 완수한다. 이 소개 영상 자체도 포함해서"라고 밝혔습니다.
+          </p>
+          <div class="montage-meta">
+            <span>OpenAI 공식</span>
+            <span>2분 9초 영상</span>
+            <a href="https://www.youtube.com/watch?v=DqJv5m-Tr6s" target="_blank" rel="noopener">공식 영상 보기</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 4: 뒷받침하는 핵심 기능과 수치 -->
+    <section id="why">
+      <div class="section-head">
+        <h2>이 결과물들을 가능하게 한 두 가지 변화와 수치</h2>
+        <p>
+          본편 영상과 OpenAI 공식 발표에서 공통으로 짚은 핵심 기능 두 가지와 벤치마크·비용 수치입니다.
+        </p>
+      </div>
+
+      <div class="tech-split">
+        <div class="tech-block">
+          <h3>지속 모드 (Persistent Mode)</h3>
+          <p>
+            사람이 매번 다음 지시를 내리지 않아도, 하나의 복잡한 프로젝트에 몇 시간에서 최대 하루(24시간)까지 매달려 스스로 가설을 세우고, 직접 실행·렌더링해 확인하고, 고쳐 나가는 자율 실행 모드입니다.
+          </p>
+          <p>
+            런던 수정궁(4시간 자율 구축)과 언리얼 판타지 게임(밤샘 작업)이 이 기능의 대표 사례입니다.
+          </p>
+        </div>
+
+        <div class="tech-block">
+          <h3>네이티브 오디오·비디오 이해</h3>
+          <p>
+            이전 모델처럼 음성을 텍스트 자막으로 바꾸거나 영상을 정지 사진 몇 장으로 쪼개 보는 방식이 아니라, 소리의 파형과 화면의 움직임 자체를 직접 읽습니다.
+          </p>
+          <p>
+            겹친 사중주 악기 소리에서 각 악보를 뽑아내거나, 롤러코스터 탑승 영상의 속도와 소리를 맞춰 3D로 재현하는 일이 여기서 나옵니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="data-grid">
+        <div class="chart-box">
+          <h3>코딩 에이전트 작업당 비용 비교 (Terminal-Bench 4.1)</h3>
+          <div class="bar-group">
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>GPT-6.3 Astra (정확도 67.3%)</strong>
+                <span>$4.40 / 작업</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill accent" style="width: 8.8%"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>Claude Fable 5.2 (비교군)</span>
+                <span>$49.98 / 작업</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill muted" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="margin-top: 28px;">장시간 영상 이해 응답당 비용 (LVBench, 정확도 90.6%)</h3>
+          <div class="bar-group">
+            <div class="bar-row">
+              <div class="bar-label">
+                <strong>GPT-6.3 Astra (프레임 선별·재검사)</strong>
+                <span>$0.26 / 응답</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill accent" style="width: 5.1%"></div>
+              </div>
+            </div>
+
+            <div class="bar-row">
+              <div class="bar-label">
+                <span>기존 방식</span>
+                <span>$5.11 / 응답</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill muted" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+          <p class="bar-note">
+            출처: OpenAI 공식 발표 및 AI-CLASS 본편 비교표 기준. 동일 가격표 구간에서 작업당 실소모 비용 차이를 나타냅니다.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>항목</th>
+                <th>GPT-6.3 Astra 수치</th>
+                <th>비고</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>주요 벤치마크 우위</td>
+                <td class="num-col"><strong>9개 중 7개</strong></td>
+                <td>OpenAI 공개 비교표 기준</td>
+              </tr>
+              <tr>
+                <td>Terminal-Bench 4.1</td>
+                <td class="num-col"><strong>67.3%</strong></td>
+                <td>코딩 에이전트 평가 최고 점수</td>
+              </tr>
+              <tr>
+                <td>LVBench (장시간 영상)</td>
+                <td class="num-col"><strong>90.6%</strong></td>
+                <td>응답 비용 약 1/20 수준 절감</td>
+              </tr>
+              <tr>
+                <td>API 토큰 가격</td>
+                <td class="num-col"><strong>$8 / $40</strong></td>
+                <td>입력 / 출력 100만 토큰당 (전작 동결)</td>
+              </tr>
+              <tr>
+                <td>API 응답 속도</td>
+                <td class="num-col"><strong>+25%</strong></td>
+                <td>전작 대비 처리 속도 향상</td>
+              </tr>
+              <tr>
+                <td>유료 플랜 사용량</td>
+                <td class="num-col"><strong>3배</strong></td>
+                <td>Plus·Pro·Business (GPT-6.2 대비)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: 본편에만 추가 수록된 나머지 9개 사례 -->
+    <section id="bonus">
+      <div class="section-head">
+        <h2>참고: 본편(6분 21초)에만 더 실린 나머지 사례 9건</h2>
+        <p>
+          이 쇼츠는 본편 영상의 20개 사례 중 시각적 임팩트가 큰 11개 장면을 추린 요약본입니다. 쇼츠에는 안 나왔지만 본편에서 다룬 나머지 사례도 출처와 함께 정리해 둡니다.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="extra-table">
+          <thead>
+            <tr>
+              <th>단계</th>
+              <th>사례</th>
+              <th>핵심 내용</th>
+              <th>제작자 · 링크</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="단계" class="num-col">LEVEL 1</td>
+              <td data-label="사례"><strong>64KiB ARM 어셈블리 데모</strong></td>
+              <td data-label="핵심 내용">고수준 언어 없이 오직 M5용 ARM 어셈블리어 65,536바이트로 그래픽과 음악을 원샷 구현</td>
+              <td data-label="출처"><a href="https://x.com/0x00B1/status/2131492760255369600" target="_blank" rel="noopener">@0x00B1</a> (53.4만 조회)</td>
+            </tr>
+            <tr>
+              <td data-label="단계" class="num-col">LEVEL 1</td>
+              <td data-label="사례"><strong>링크만 주고 만든 유사 게임</strong></td>
+              <td data-label="핵심 내용">X의 다른 게임 링크만 Codex에 붙여 넣고 "비슷하게 만들어 달라"고 해 18분 만에 완성</td>
+              <td data-label="출처"><a href="https://x.com/MatthewBerman/status/2131479900704112959" target="_blank" rel="noopener">@MatthewBerman</a></td>
+            </tr>
+            <tr>
+              <td data-label="단계" class="num-col">LEVEL 2</td>
+              <td data-label="사례"><strong>ProcThreeTree 3D 나무 생성기</strong></td>
+              <td data-label="핵심 내용">처음 40분 만에 SpeedTree급 도구 제작, 이후 5.5시간 보강해 131종 식생·10만 그루 숲·GLB 내보내기 오픈소스 공개</td>
+              <td data-label="출처"><a href="https://samg-coder.github.io/ProcThreeTree/" target="_blank" rel="noopener"><strong>직접 실행</strong></a> · <a href="https://x.com/SamGCoder/status/2131571758138605893" target="_blank" rel="noopener">@SamGCoder</a></td>
+            </tr>
+            <tr>
+              <td data-label="단계" class="num-col">LEVEL 2</td>
+              <td data-label="사례"><strong>Blender 15분 모델링·애니메이션</strong></td>
+              <td data-label="핵심 내용">참고 이미지 1장만 주고 추가 지시 없이 15분 만에 3D 모델링과 애니메이션까지 완료</td>
+              <td data-label="출처"><a href="https://x.com/OdinLovis/status/2131501535536582760" target="_blank" rel="noopener">@OdinLovis</a></td>
+            </tr>
+            <tr>
+              <td data-label="단계" class="num-col">LEVEL 3</td>
+              <td data-label="사례"><strong>메시 이집트전 득점 전술 분석 영상</strong></td>
+              <td data-label="핵심 내용">경기 영상을 넣고 30분 만에 수비 실책 분석·거리 계산·화살표 시각화·음성 해설·자작 피아노 BGM·편집까지 일괄 완성</td>
+              <td data-label="출처"><a href="https://x.com/TheMoustafa_/status/2131471102853722370" target="_blank" rel="noopener">@TheMoustafa_</a> (328.9만 조회)</td>
+            </tr>
+            <tr>
+              <td data-label="단계" class="num-col">LEVEL 3</td>
+              <td data-label="사례"><strong>롤러코스터 탑승 영상 3D 재현</strong></td>
+              <td data-label="핵심 내용">실제 롤러코스터 탑승 영상을 분석해 이동 궤적, 카메라 움직임, 현장 오디오까지 동기화된 3D 영상으로 재현</td>
+              <td data-label="출처"><a href="https://x.com/ShotaAsanoSnow1/status/2131513011953377414" target="_blank" rel="noopener">@ShotaAsanoSnow1</a></td>
+            </tr>
+            <tr>
+              <td data-label="단계" class="num-col">LEVEL 3</td>
+              <td data-label="사례"><strong>윈도우 그림판 비 내리는 런던 거리</strong></td>
+              <td data-label="핵심 내용">마우스를 직접 움직여 30여 분간 원근법과 빗물 조명 반사를 그려냄 (주간 한도 1% 미만 소모)</td>
+              <td data-label="출처"><a href="https://x.com/UFO2002616/status/2131494081184567652" target="_blank" rel="noopener">@UFO2002616</a> (6.0만 조회)</td>
+            </tr>
+            <tr>
+              <td data-label="단계" class="num-col">LEVEL 4</td>
+              <td data-label="사례"><strong>LAST LIGHT: MANHATTAN 좀비 게임</strong></td>
+              <td data-label="핵심 내용">Unreal·Three.js 없이 Rust만으로 도시·캐릭터 3D 모델링, 리깅, 모션까지 약 20분 만에 자작</td>
+              <td data-label="출처"><a href="https://play-last-light.kumodeckreview.chatgpt.site/" target="_blank" rel="noopener"><strong>직접 실행</strong></a> · <a href="https://x.com/notf/status/2131515537612214365" target="_blank" rel="noopener">@notf</a></td>
+            </tr>
+            <tr>
+              <td data-label="단계" class="num-col">LEVEL 4</td>
+              <td data-label="사례"><strong>스노보드 시뮬레이터</strong></td>
+              <td data-label="핵심 내용">약 12차례 프롬프트로 카빙·회전 물리 감각을 다듬고 리프트를 타고 정상으로 올라가는 기능까지 추가</td>
+              <td data-label="출처"><a href="https://x.com/MatthewBerman/status/2131480020657078735" target="_blank" rel="noopener">@MatthewBerman</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>분석 대상: youtube.com/shorts/lYlO1_8gfsc (AI-CLASS) 및 원작자 X 원본 게시물 19건</span>
+      <span>작성일: 2026년 12월 13일</span>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 원본 확대">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightbox-cap"></span>
+        <button class="lightbox-close" id="lightbox-close" type="button">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const expiresAt = new Date('2026-12-15T00:00:00+09:00').getTime();
+      if (Date.now() >= expiresAt) {
+        document.body.innerHTML = '<main style="max-width:560px;margin:120px auto;padding:24px;font-family:sans-serif;text-align:center;color:#171614;"><h1 style="font-size:1.4rem;margin-bottom:12px;">공유 기간이 종료된 페이지입니다</h1><p style="color:#524E49;">이 보고서는 2026년 12월 14일까지만 공개되도록 설정되어 있습니다.</p></main>';
+      }
+    })();
+
+    (function () {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-cap');
+      const lbClose = document.getElementById('lightbox-close');
+
+      function openLightbox(src, caption) {
+        lbImg.src = src;
+        lbImg.alt = caption || '';
+        lbCap.textContent = caption || '';
+        lb.classList.add('open');
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('open');
+        lbImg.src = '';
+      }
+
+      document.querySelectorAll('.media-btn[data-full]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openLightbox(btn.getAttribute('data-full'), btn.getAttribute('data-caption'));
+        });
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+      });
+    })();
+  </script>
+</body>
+</html>
